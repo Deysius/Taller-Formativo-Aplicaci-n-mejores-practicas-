@@ -1,4 +1,5 @@
-﻿using DesignPatterns.Models;
+﻿using DesignPatterns.ModelBuilders;
+using DesignPatterns.Models;
 using DesignPatterns.Repositories;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -6,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace DesignPatterns.Controllers
@@ -35,7 +37,11 @@ namespace DesignPatterns.Controllers
         [HttpGet]
         public IActionResult AddMustang()
         {
-            _vehicleRepository.AddVehicle(new Car("red","Ford","Mustang"));
+            var carBuilder = new CarBuilder();
+            var newCar = carBuilder.setBrand("123")
+                .setColor("Red")
+                .Build();
+            _vehicleRepository.AddVehicle(new Car("red", "Ford", "Explorer"));
             return Redirect("/");
         }
 
